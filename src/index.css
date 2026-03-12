@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply m-0 p-0 box-border;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  @apply font-sans antialiased;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+  background-color: #0B0F19;
+  color: white;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.light body {
+  background-color: white;
+  color: #111827;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-gradient-to-b from-primary-500 to-accent-500 hover:bg-gradient-to-b hover:from-primary-600 hover:to-accent-600;
+}
+
+/* Selection styling */
+::selection {
+  @apply bg-accent-500/30 text-white;
+}
+
+/* Focus visible styling */
+:focus-visible {
+  @apply outline-none ring-2 ring-accent-500/50;
+}
+
+/* Smooth transitions for theme toggle */
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+  @apply bg-white text-gray-900;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
+  --border-light: #e5e7eb;
+  --bg-light: #f9fafb;
+}
+
+html.dark {
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-tertiary: rgba(255, 255, 255, 0.4);
+  --border-light: rgba(255, 255, 255, 0.1);
+  --bg-light: rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #6b47ff,
+    #00bfff,
+    #6b47ff
+  );
+  background-size: 200% auto;
+  animation: gradient-shift 3s linear infinite;
+}
+
+/* Smooth fade animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Glow effect */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.3), 0 0 10px rgba(107, 71, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5), 0 0 30px rgba(107, 71, 255, 0.3);
+  }
+}
+
+.glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+/* Light mode utilities */
+@layer utilities {
+  html.light {
+    @apply text-gray-900;
+  }
+  
+  html.light .text-white {
+    @apply text-gray-900;
+  }
+  
+  html.light .text-white\/80 {
+    @apply text-gray-700;
+  }
+  
+  html.light .text-white\/70 {
+    @apply text-gray-600;
+  }
+  
+  html.light .text-white\/60 {
+    @apply text-gray-500;
+  }
+  
+  html.light .text-white\/50 {
+    @apply text-gray-400;
+  }
+  
+  html.light .text-white\/40 {
+    @apply text-gray-300;
+  }
+  
+  html.light .text-white\/30 {
+    @apply text-gray-200;
+  }
+  
+  html.light .text-white\/20 {
+    @apply text-gray-100;
+  }
+  
+  html.light .text-white\/10 {
+    @apply text-gray-50;
+  }
+  
+  html.light .border-white\/20 {
+    @apply border-gray-200;
+  }
+  
+  html.light .border-white\/10 {
+    @apply border-gray-100;
+  }
+  
+  html.light .bg-white\/5 {
+    @apply bg-gray-50;
+  }
+  
+  html.light .bg-white\/10 {
+    @apply bg-gray-100;
+  }
+  
+  html.light .hover\:bg-white\/5:hover {
+    @apply bg-gray-50;
+  }
+  
+  html.light .hover\:text-white:hover {
+    @apply text-gray-900;
+  }
+}
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Loading animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
